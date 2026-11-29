@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="Explora los 118 elementos de la tabla periódica de forma interactiva.">
+  <title>Tabla Periódica Animada</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="etiqueta">LABORATORIO INTERACTIVO</div>
+    <h1>⚛ TABLA PERIÓDICA</h1>
+    <p>Explora el universo de los elementos químicos</p>
+  </header>
+
+  <main>
+    <section class="controles" aria-label="Herramientas de búsqueda">
+      <label class="busqueda">
+        <span aria-hidden="true">⌕</span>
+        <input id="buscador" type="search" placeholder="Buscar nombre, símbolo o número..." autocomplete="off">
+        <button id="limpiarBusqueda" class="limpiar" type="button" aria-label="Limpiar búsqueda" title="Limpiar búsqueda">×</button>
+      </label>
+      <button id="sonidoBtn" class="boton-sonido" type="button" aria-pressed="true">🔊 Sonido: ACTIVADO</button>
+    </section>
+
+    <section class="panel-filtros" aria-label="Filtros por familia química">
+      <div class="titulo-filtros">
+        <div>
+          <span class="sobretitulo">DESCUBRE Y CLASIFICA</span>
+          <h2>Familias químicas</h2>
+        </div>
+        <p id="contadorElementos" aria-live="polite">118 de 118 elementos</p>
+      </div>
+      <div class="filtros-botones" id="filtros">
+        <button class="filtro activo" type="button" data-filtro="todos">Todos</button>
+        <button class="filtro" type="button" data-filtro="alcalino">Alcalinos</button>
+        <button class="filtro" type="button" data-filtro="alcalinoterreo">Alcalinotérreos</button>
+        <button class="filtro" type="button" data-filtro="transicion">Transición</button>
+        <button class="filtro" type="button" data-filtro="postransicion">Postransición</button>
+        <button class="filtro" type="button" data-filtro="metaloide">Metaloides</button>
+        <button class="filtro" type="button" data-filtro="no-metal">No metales</button>
+        <button class="filtro" type="button" data-filtro="halogeno">Halógenos</button>
+        <button class="filtro" type="button" data-filtro="gas-noble">Gases nobles</button>
+        <button class="filtro" type="button" data-filtro="lantanido">Lantánidos</button>
+        <button class="filtro" type="button" data-filtro="actinido">Actínidos</button>
+      </div>
+    </section>
+
+    <section class="estadisticas" aria-label="Estadísticas de la tabla">
+      <article class="estadistica"><strong id="totalElementos">118</strong><span>Elementos</span></article>
+      <article class="estadistica"><strong id="totalFamilias">10</strong><span>Familias de color</span></article>
+      <article class="estadistica"><strong id="totalVisibles">118</strong><span>Coincidencias</span></article>
+    </section>
+
+    <section class="tabla-marco" aria-label="Tabla periódica interactiva">
+      <div class="tabla" id="tabla"></div>
+    </section>
+
+    <section class="leyenda" aria-label="Leyenda de familias">
+      <h2>Guía de colores</h2>
+      <div class="leyenda-items">
+        <span><i class="punto alcalino"></i>Alcalinos</span>
+        <span><i class="punto alcalinoterreo"></i>Alcalinotérreos</span>
+        <span><i class="punto transicion"></i>Metales de transición</span>
+        <span><i class="punto postransicion"></i>Otros metales</span>
+        <span><i class="punto metaloide"></i>Metaloides</span>
+        <span><i class="punto no-metal"></i>No metales</span>
+        <span><i class="punto halogeno"></i>Halógenos</span>
+        <span><i class="punto gas-noble"></i>Gases nobles</span>
+        <span><i class="punto lantanido"></i>Lantánidos</span>
+        <span><i class="punto actinido"></i>Actínidos</span>
+      </div>
+    </section>
+
+    <section class="informacion" aria-live="polite">
+      <div class="info-contenido">
+        <span class="info-simbolo" id="infoSimbolo">?</span>
+        <div>
+          <span class="sobretitulo">ELEMENTO SELECCIONADO</span>
+          <h2 id="infoNombre">Selecciona un elemento</h2>
+          <p id="infoNumero">Número atómico: —</p>
+          <p id="infoMasa">Masa atómica: —</p>
+          <p id="infoDescripcion">Haz clic en cualquier elemento para conocerlo.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-contenido" role="dialog" aria-modal="true" aria-labelledby="modalNombre">
+      <button class="cerrar" id="cerrarModal" type="button" aria-label="Cerrar ventana">×</button>
+      <div class="holograma">
+        <span id="modalNumero">01</span>
+        <strong id="modalSimbolo">H</strong>
+        <h2 id="modalNombre">Hidrógeno</h2>
+      </div>
+      <div class="modal-datos">
+        <span class="sobretitulo">FICHA DEL ELEMENTO</span>
+        <p id="modalAtomicNumber"></p>
+        <p id="modalMasa"></p>
+        <p id="modalFamilia"></p>
+        <p id="modalDescripcion"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Tabla Periódica Animada <span>✦</span> Proyecto educativo interactivo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
